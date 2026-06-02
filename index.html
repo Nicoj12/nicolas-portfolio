@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth transition-colors duration-300">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Nicolas Jacome — Information Systems & Operations Management student at UIUC. Trade support, data analytics, and quantitative operations." />
+  <title>Nicolas Jacome | Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            navy: { DEFAULT: '#0f172a', light: '#1e293b', deep: '#020617' },
+            indigo: { brand: '#312e81', accent: '#4f46e5' },
+            emerald: { metric: '#10b981', glow: '#34d399' },
+          },
+          fontFamily: {
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+            display: ['"Instrument Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+          animation: {
+            'fade-up': 'fadeUp 0.7s ease-out forwards',
+            'pulse-soft': 'pulseSoft 3s ease-in-out infinite',
+          },
+          keyframes: {
+            fadeUp: {
+              '0%': { opacity: '0', transform: 'translateY(24px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            pulseSoft: {
+              '0%, 100%': { opacity: '0.4' },
+              '50%': { opacity: '0.8' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .grid-bg {
+      background-image:
+        linear-gradient(rgba(79, 70, 229, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(79, 70, 229, 0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .dark .grid-bg {
+      background-image:
+        linear-gradient(rgba(16, 185, 129, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(16, 185, 129, 0.04) 1px, transparent 1px);
+    }
+  .metric-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 9999px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(16, 185, 129, 0.06));
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      box-shadow: 0 1px 2px rgba(16, 185, 129, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.3s ease, border-color 0.3s ease;
+    }
+    .metric-badge:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.12);
+    }
+    .dark .metric-badge {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(16, 185, 129, 0.1));
+      border-color: rgba(52, 211, 153, 0.35);
+      box-shadow: 0 1px 3px rgba(16, 185, 129, 0.15);
+    }
+    .dark .metric-badge:hover {
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.2);
+    }
+    html.theme-transition *,
+    html.theme-transition *::before,
+    html.theme-transition *::after {
+      transition-property: background-color, border-color, color, fill, stroke, box-shadow;
+      transition-duration: 300ms;
+      transition-timing-function: ease;
+    }
+    .project-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .nav-link-active {
+      color: #4f46e5;
+    }
+    .dark .nav-link-active {
+      color: #34d399;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #312e81, #4f46e5);
+      color: white;
+      border-color: transparent;
+      box-shadow: 0 4px 20px rgba(79, 70, 229, 0.35);
+    }
+    .dark .tab-btn.active {
+      background: linear-gradient(135deg, #1e293b, #312e81);
+      box-shadow: 0 4px 20px rgba(16, 185, 129, 0.15);
+    }
+    .experience-panel { display: none; animation: panelFade 0.4s ease; }
+    .experience-panel.active { display: block; }
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .skill-tag:hover { transform: translateY(-2px); }
+    .nav-scrolled {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+  </style>
+</head>
+<body class="font-sans bg-slate-50 text-slate-800 dark:bg-navy-deep dark:text-slate-100 antialiased transition-colors duration-300">
+
+  <!-- Navigation -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-navy-deep/80 nav-scrolled transition-all duration-300">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Main navigation">
+      <div class="flex items-center justify-between h-16">
+        <a href="#hero" class="nav-link font-display font-semibold text-lg tracking-tight text-navy dark:text-white transition-colors duration-300">
+          NJ<span class="text-indigo-accent dark:text-emerald-metric">.</span>
+        </a>
+
+        <ul class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600 dark:text-slate-400">
+          <li><a href="#education" class="nav-link hover:text-indigo-accent dark:hover:text-emerald-metric transition-colors duration-300">Education</a></li>
+          <li><a href="#experience" class="nav-link hover:text-indigo-accent dark:hover:text-emerald-metric transition-colors duration-300">Experience</a></li>
+          <li><a href="#projects" class="nav-link hover:text-indigo-accent dark:hover:text-emerald-metric transition-colors duration-300">Projects</a></li>
+          <li><a href="#skills" class="nav-link hover:text-indigo-accent dark:hover:text-emerald-metric transition-colors duration-300">Skills</a></li>
+          <li><a href="#contact" class="nav-link hover:text-indigo-accent dark:hover:text-emerald-metric transition-colors duration-300">Contact</a></li>
+        </ul>
+
+        <div class="flex items-center gap-3">
+          <button id="theme-toggle" type="button" aria-label="Toggle dark mode" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-navy-light transition-colors duration-300">
+            <i data-lucide="sun" class="w-5 h-5 hidden dark:block" aria-hidden="true"></i>
+            <i data-lucide="moon" class="w-5 h-5 block dark:hidden" aria-hidden="true"></i>
+          </button>
+          <button id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" class="md:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-700">
+            <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="hidden md:hidden pb-4 border-t border-slate-200 dark:border-slate-800 mt-0 pt-4">
+        <ul class="flex flex-col gap-3 text-sm font-medium text-slate-600 dark:text-slate-400">
+          <li><a href="#education" class="nav-link mobile-nav-link block py-1 transition-colors duration-300">Education</a></li>
+          <li><a href="#experience" class="nav-link mobile-nav-link block py-1 transition-colors duration-300">Experience</a></li>
+          <li><a href="#projects" class="nav-link mobile-nav-link block py-1 transition-colors duration-300">Projects</a></li>
+          <li><a href="#skills" class="nav-link mobile-nav-link block py-1 transition-colors duration-300">Skills</a></li>
+          <li><a href="#contact" class="nav-link mobile-nav-link block py-1 transition-colors duration-300">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main class="transition-colors duration-300">
+    <!-- Hero -->
+    <section id="hero" class="relative min-h-screen flex items-center pt-16 grid-bg overflow-hidden transition-colors duration-300">
+      <div class="absolute inset-0 bg-gradient-to-br from-indigo-50/50 via-transparent to-emerald-50/30 dark:from-indigo-brand/10 dark:via-transparent dark:to-emerald-metric/5 pointer-events-none"></div>
+      <div class="absolute top-1/4 -right-32 w-96 h-96 bg-indigo-accent/10 dark:bg-emerald-metric/5 rounded-full blur-3xl animate-pulse-soft"></div>
+      <div class="absolute bottom-1/4 -left-32 w-80 h-80 bg-indigo-brand/10 rounded-full blur-3xl"></div>
+
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 w-full">
+        <div class="reveal max-w-3xl">
+          <p class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-indigo-accent dark:text-emerald-metric mb-6">
+            <span class="w-2 h-2 rounded-full bg-emerald-metric animate-pulse"></span>
+            Chicago, IL · Available for opportunities
+          </p>
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-navy dark:text-white leading-[1.1]">
+            Nicolas Jacome
+          </h1>
+          <p class="mt-6 text-lg sm:text-xl text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl">
+            Information Systems &amp; Operations Management student at UIUC with hands-on experience across
+            <span class="text-navy dark:text-white font-medium">trade support</span>,
+            <span class="text-navy dark:text-white font-medium">quantitative operations</span>, and
+            <span class="text-navy dark:text-white font-medium">data-driven analytics</span> in institutional finance.
+          </p>
+
+          <div class="mt-8 flex flex-wrap gap-3">
+            <span class="metric-badge inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono font-medium text-emerald-700 dark:text-emerald-glow">
+              <i data-lucide="trending-up" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              GPA 3.92
+            </span>
+            <span class="metric-badge inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono font-medium text-emerald-700 dark:text-emerald-glow">
+              <i data-lucide="award" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              Gies Scholar
+            </span>
+            <span class="metric-badge inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono font-medium text-emerald-700 dark:text-emerald-glow">
+              <i data-lucide="bar-chart-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              Bloomberg BMC
+            </span>
+          </div>
+
+          <div class="mt-10 flex flex-wrap gap-4">
+            <a href="#experience" class="nav-link inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-gradient-to-r from-indigo-brand to-indigo-accent text-white font-medium text-sm shadow-lg shadow-indigo-accent/25 hover:shadow-indigo-accent/40 transition-all duration-300 hover:-translate-y-0.5">
+              View Experience
+              <i data-lucide="arrow-down" class="w-4 h-4" aria-hidden="true"></i>
+            </a>
+            <a id="download-resume" href="Nicolas_Jacome_Resume.pdf" download="Nicolas_Jacome_Resume.pdf" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 dark:bg-emerald-metric/90 dark:hover:bg-emerald-metric text-white font-semibold text-sm shadow-lg shadow-emerald-600/30 dark:shadow-emerald-metric/25 hover:shadow-xl hover:shadow-emerald-600/35 transition-all duration-300 hover:-translate-y-0.5 ring-2 ring-emerald-500/20 dark:ring-emerald-metric/30">
+              <i data-lucide="download" class="w-5 h-5" aria-hidden="true"></i>
+              Download Resume
+            </a>
+            <a href="https://linkedin.com/in/nicolas-jacome" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 font-medium text-sm hover:bg-slate-100 dark:hover:bg-navy-light transition-colors duration-300">
+              <i data-lucide="linkedin" class="w-4 h-4" aria-hidden="true"></i>
+              LinkedIn
+            </a>
+            <a href="mailto:njaco@illinois.edu" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 font-medium text-sm hover:bg-slate-100 dark:hover:bg-navy-light transition-colors duration-300">
+              <i data-lucide="mail" class="w-4 h-4" aria-hidden="true"></i>
+              Email
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Honors -->
+    <section id="education" class="py-20 lg:py-28 bg-white dark:bg-navy border-y border-slate-200 dark:border-slate-800 transition-colors duration-300">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12">
+          <div>
+            <p class="text-xs font-mono uppercase tracking-widest text-indigo-accent dark:text-emerald-metric mb-2">Academic Foundation</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-navy dark:text-white">Education &amp; Honors</h2>
+          </div>
+          <p class="text-sm text-slate-500 dark:text-slate-400 font-mono">Expected May 2028</p>
+        </div>
+
+        <div class="reveal grid lg:grid-cols-5 gap-8">
+          <article class="lg:col-span-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-light p-8 relative overflow-hidden transition-colors duration-300">
+            <div class="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-indigo-accent to-emerald-metric"></div>
+            <div class="flex items-start gap-4">
+              <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-indigo-brand/10 dark:bg-emerald-metric/10 flex items-center justify-center">
+                <i data-lucide="graduation-cap" class="w-6 h-6 text-indigo-accent dark:text-emerald-metric" aria-hidden="true"></i>
+              </div>
+              <div>
+                <h3 class="font-display text-xl font-semibold text-navy dark:text-white">University of Illinois Urbana-Champaign</h3>
+                <p class="mt-2 text-slate-600 dark:text-slate-400">B.S. Information Systems &amp; Operations Management</p>
+                <p class="text-slate-600 dark:text-slate-400">Minor in Business Analytics</p>
+                <div class="mt-4 flex flex-wrap gap-2">
+                  <span class="metric-badge text-sm font-mono text-emerald-800 dark:text-emerald-glow">GPA 3.92 / 4.00</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <aside class="lg:col-span-2 rounded-2xl border border-slate-200 dark:border-slate-700 p-8 transition-colors duration-300">
+            <h3 class="font-display font-semibold text-navy dark:text-white mb-4 flex items-center gap-2">
+              <i data-lucide="medal" class="w-5 h-5 text-indigo-accent dark:text-emerald-metric" aria-hidden="true"></i>
+              Honors &amp; Fellowships
+            </h3>
+            <ul class="space-y-3">
+              <li class="flex items-center gap-3 text-sm text-slate-600 dark:text-slate-300">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-metric flex-shrink-0"></span>
+                Gies Scholar
+              </li>
+              <li class="flex items-center gap-3 text-sm text-slate-600 dark:text-slate-300">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-metric flex-shrink-0"></span>
+                ATLAS Fellow
+              </li>
+              <li class="flex items-center gap-3 text-sm text-slate-600 dark:text-slate-300">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-metric flex-shrink-0"></span>
+                James Scholar
+              </li>
+              <li class="flex items-center gap-3 text-sm text-slate-600 dark:text-slate-300">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-metric flex-shrink-0"></span>
+                MLT Career Prep Fellow
+              </li>
+              <li class="flex items-center gap-3 text-sm text-slate-600 dark:text-slate-300">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-metric flex-shrink-0"></span>
+                Dean's List
+              </li>
+              <li class="flex items-center gap-3 text-sm text-slate-600 dark:text-slate-300">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-metric flex-shrink-0"></span>
+                Bloomberg Market Concepts Certified
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Professional Experience -->
+    <section id="experience" class="py-20 lg:py-28 grid-bg transition-colors duration-300">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal mb-12">
+          <p class="text-xs font-mono uppercase tracking-widest text-indigo-accent dark:text-emerald-metric mb-2">Career Track</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-navy dark:text-white">Professional Experience</h2>
+          <p class="mt-3 text-slate-600 dark:text-slate-400 max-w-2xl">Institutional finance, trade operations, and analytics across prop trading and multi-manager platforms.</p>
+        </div>
+
+        <div class="reveal flex flex-col lg:flex-row gap-8">
+          <!-- Tab buttons -->
+          <div class="lg:w-72 flex flex-row lg:flex-col gap-2 overflow-x-auto pb-2 lg:pb-0" role="tablist" aria-label="Experience roles">
+            <button type="button" role="tab" aria-selected="true" aria-controls="panel-drw-ag" data-tab="drw-ag" class="tab-btn active flex-shrink-0 text-left px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-medium transition-all">
+              <span class="block font-semibold text-navy dark:text-white">DRW</span>
+              <span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">Trade Support · Incoming</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="panel-drw-ed" data-tab="drw-ed" class="tab-btn flex-shrink-0 text-left px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-medium transition-all hover:border-indigo-accent/50">
+              <span class="block font-semibold text-navy dark:text-white">DRW</span>
+              <span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">Eurodollar Options · 2025</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="panel-bam" data-tab="bam" class="tab-btn flex-shrink-0 text-left px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-medium transition-all hover:border-indigo-accent/50">
+              <span class="block font-semibold text-navy dark:text-white">Balyasny</span>
+              <span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">Data Analytics · 2024</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="panel-jv" data-tab="jv" class="tab-btn flex-shrink-0 text-left px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-medium transition-all hover:border-indigo-accent/50">
+              <span class="block font-semibold text-navy dark:text-white">Jacome Ventures</span>
+              <span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">Co-Founder &amp; CFO · 2023–25</span>
+            </button>
+          </div>
+
+          <!-- Panels -->
+          <div class="flex-1 min-h-[320px]">
+            <article id="panel-drw-ag" role="tabpanel" class="experience-panel active rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-navy-light p-8 shadow-sm transition-colors duration-300">
+              <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
+                <div>
+                  <h3 class="font-display text-xl font-semibold text-navy dark:text-white">Trade Support Intern</h3>
+                  <p class="text-indigo-accent dark:text-emerald-metric font-medium">DRW · Agricultural Commodities</p>
+                </div>
+                <time class="text-xs font-mono px-3 py-1 rounded-full bg-slate-100 dark:bg-navy text-slate-600 dark:text-slate-400">Jun 2026 – Aug 2026</time>
+              </div>
+              <span class="inline-block mb-4 px-2 py-0.5 text-xs font-mono uppercase tracking-wide rounded bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300">Incoming</span>
+              <ul class="space-y-4 text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                <li class="flex gap-3">
+                  <i data-lucide="chevron-right" class="w-4 h-4 text-emerald-metric flex-shrink-0 mt-0.5" aria-hidden="true"></i>
+                  Joining agricultural commodities desk supporting trade operations across grain futures (corn, soybeans, wheat) and soft commodities (coffee).
+                </li>
+                <li class="flex gap-3">
+                  <i data-lucide="chevron-right" class="w-4 h-4 text-emerald-metric flex-shrink-0 mt-0.5" aria-hidden="true"></i>
+                  Direct exposure to physical settlement workflows, first notice day management, and daily P&amp;L reconciliation.
+                </li>
+              </ul>
+            </article>
+
+            <article id="panel-drw-ed" role="tabpanel" class="experience-panel rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-navy-light p-8 shadow-sm transition-colors duration-300">
+              <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
+                <div>
+                  <h3 class="font-display text-xl font-semibold text-navy dark:text-white">Trade Support Intern</h3>
+                  <p class="text-indigo-accent dark:text-emerald-metric font-medium">DRW · Eurodollar Options</p>
+                </div>
+                <time class="text-xs font-mono px-3 py-1 rounded-full bg-slate-100 dark:bg-navy text-slate-600 dark:text-slate-400">Jun 2025 – Aug 2025</time>
+              </div>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="metric-badge text-xs font-mono text-emerald-800 dark:text-emerald-glow">
+                  <i data-lucide="zap" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  20+ Hours Saved
+                </span>
+                <span class="metric-badge text-xs font-mono text-emerald-800 dark:text-emerald-glow">
+                  <i data-lucide="dollar-sign" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  $15k Saved
+                </span>
+                <span class="metric-badge text-xs font-mono text-emerald-800 dark:text-emerald-glow">
+                  <i data-lucide="layers" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  900+ Cards / Week
+                </span>
+                <span class="metric-badge text-xs font-mono text-emerald-800 dark:text-emerald-glow">
+                  <i data-lucide="activity" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  500+ Trades / Week
+                </span>
+              </div>
+              <ul class="space-y-4 text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                <li class="flex gap-3">
+                  <i data-lucide="chevron-right" class="w-4 h-4 text-emerald-metric flex-shrink-0 mt-0.5" aria-hidden="true"></i>
+                  Designed &amp; deployed a VBA-driven Excel automation system replacing manual trade card workflow. Produced <strong class="text-navy dark:text-white">900+ cards weekly</strong>, eliminating <strong class="text-navy dark:text-white">20 hours</strong> of manual processing/week, and reducing annual holding costs by <strong class="text-emerald-600 dark:text-emerald-glow">$15,000</strong>.
+                </li>
+                <li class="flex gap-3">
+                  <i data-lucide="chevron-right" class="w-4 h-4 text-emerald-metric flex-shrink-0 mt-0.5" aria-hidden="true"></i>
+                  Authored a comprehensive training/operations manual; presented outcomes to senior leadership.
+                </li>
+                <li class="flex gap-3">
+                  <i data-lucide="chevron-right" class="w-4 h-4 text-emerald-metric flex-shrink-0 mt-0.5" aria-hidden="true"></i>
+                  Reviewed, booked, and reconciled <strong class="text-navy dark:text-white">500+ trades weekly</strong> across Eurodollar options/futures, reducing downstream settlement and P&amp;L risk in high-volume pit trading.
+                </li>
+              </ul>
+            </article>
+
+            <article id="panel-bam" role="tabpanel" class="experience-panel rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-navy-light p-8 shadow-sm transition-colors duration-300">
+              <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
+                <div>
+                  <h3 class="font-display text-xl font-semibold text-navy dark:text-white">Data Analytics Compensation Specialist Intern</h3>
+                  <p class="text-indigo-accent dark:text-emerald-metric font-medium">Balyasny Asset Management</p>
+                </div>
+                <time class="text-xs font-mono px-3 py-1 rounded-full bg-slate-100 dark:bg-navy text-slate-600 dark:text-slate-400">Jun 2024 – Aug 2024</time>
+              </div>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="metric-badge text-xs font-mono text-emerald-800 dark:text-emerald-glow">
+                  <i data-lucide="users" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  1,000+ Profiles Analyzed
+                </span>
+              </div>
+              <ul class="space-y-4 text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                <li class="flex gap-3">
+                  <i data-lucide="chevron-right" class="w-4 h-4 text-emerald-metric flex-shrink-0 mt-0.5" aria-hidden="true"></i>
+                  Built a global compensation dataset spanning <strong class="text-navy dark:text-white">1,000+ employees</strong> across strategies and geographies. Used Excel-based analytics to surface YoY anomalies in base, bonus, and total comp.
+                </li>
+                <li class="flex gap-3">
+                  <i data-lucide="chevron-right" class="w-4 h-4 text-emerald-metric flex-shrink-0 mt-0.5" aria-hidden="true"></i>
+                  Produced strategy-level and geographic trend reports to inform pay benchmarking across a multi-manager platform.
+                </li>
+              </ul>
+            </article>
+
+            <article id="panel-jv" role="tabpanel" class="experience-panel rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-navy-light p-8 shadow-sm transition-colors duration-300">
+              <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
+                <div>
+                  <h3 class="font-display text-xl font-semibold text-navy dark:text-white">Co-Founder &amp; CFO</h3>
+                  <p class="text-indigo-accent dark:text-emerald-metric font-medium">Jacome Ventures Digital Marketing Agency</p>
+                </div>
+                <time class="text-xs font-mono px-3 py-1 rounded-full bg-slate-100 dark:bg-navy text-slate-600 dark:text-slate-400">Dec 2023 – Sept 2025</time>
+              </div>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="metric-badge text-xs font-mono text-emerald-800 dark:text-emerald-glow">
+                  <i data-lucide="briefcase" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  35+ Clients
+                </span>
+                <span class="metric-badge text-xs font-mono text-emerald-800 dark:text-emerald-glow">
+                  <i data-lucide="dollar-sign" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  $15k+ Revenue
+                </span>
+                <span class="metric-badge text-xs font-mono text-emerald-800 dark:text-emerald-glow">
+                  <i data-lucide="trending-up" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  55% Engagement Lift
+                </span>
+              </div>
+              <ul class="space-y-4 text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                <li class="flex gap-3">
+                  <i data-lucide="chevron-right" class="w-4 h-4 text-emerald-metric flex-shrink-0 mt-0.5" aria-hidden="true"></i>
+                  Scaled agency to <strong class="text-navy dark:text-white">35+ client contracts</strong> and <strong class="text-emerald-600 dark:text-emerald-glow">$15,000+</strong> first-year revenue. Managed financial operations and cross-functional content team.
+                </li>
+                <li class="flex gap-3">
+                  <i data-lucide="chevron-right" class="w-4 h-4 text-emerald-metric flex-shrink-0 mt-0.5" aria-hidden="true"></i>
+                  Increased Instagram engagement by <strong class="text-navy dark:text-white">55%</strong> for a Forbes 30 Under 30 company via short-form video campaigns.
+                </li>
+              </ul>
+            </article>
+          </div>
+        </div>
+
+        <!-- Leadership -->
+        <div class="reveal mt-16 grid sm:grid-cols-2 gap-6">
+          <article class="rounded-2xl border border-slate-200 dark:border-slate-700 p-6 bg-white dark:bg-navy-light">
+            <div class="flex items-center gap-3 mb-3">
+              <i data-lucide="users" class="w-5 h-5 text-indigo-accent dark:text-emerald-metric" aria-hidden="true"></i>
+              <h3 class="font-display font-semibold text-navy dark:text-white">ALPFA</h3>
+              <span class="text-xs font-mono px-2 py-0.5 rounded-full metric-badge text-emerald-700 dark:text-emerald-glow">Gold Member</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Mentored underclassmen in academic planning and recruiting within a <strong class="text-navy dark:text-white">325-member</strong> chapter.</p>
+          </article>
+          <article class="rounded-2xl border border-slate-200 dark:border-slate-700 p-6 bg-white dark:bg-navy-light">
+            <div class="flex items-center gap-3 mb-3">
+              <i data-lucide="line-chart" class="w-5 h-5 text-indigo-accent dark:text-emerald-metric" aria-hidden="true"></i>
+              <h3 class="font-display font-semibold text-navy dark:text-white">Investment Portfolio Organization</h3>
+              <span class="text-xs text-slate-500 dark:text-slate-400">Analyst</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Concluded stock pitch competition, presenting valuation analysis and investment thesis to <strong class="text-navy dark:text-white">70+ peers</strong> using financial modeling.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section id="projects" class="py-20 lg:py-28 bg-white dark:bg-navy border-y border-slate-200 dark:border-slate-800 transition-colors duration-300">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal mb-12">
+          <p class="text-xs font-mono uppercase tracking-widest text-indigo-accent dark:text-emerald-metric mb-2">Selected Work</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-navy dark:text-white">Featured Projects</h2>
+        </div>
+
+        <div class="reveal grid md:grid-cols-3 gap-6">
+          <article class="project-card group rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden bg-slate-50 dark:bg-navy-light transition-colors duration-300 hover:border-indigo-accent/40 dark:hover:border-emerald-metric/40 hover:-translate-y-1 hover:shadow-xl hover:shadow-indigo-accent/10 dark:hover:shadow-emerald-metric/10">
+            <div class="h-2 bg-gradient-to-r from-indigo-brand to-indigo-accent"></div>
+            <div class="p-6">
+              <div class="w-10 h-10 rounded-lg bg-indigo-brand/10 dark:bg-emerald-metric/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                <i data-lucide="file-spreadsheet" class="w-5 h-5 text-indigo-accent dark:text-emerald-metric" aria-hidden="true"></i>
+              </div>
+              <h3 class="font-display font-semibold text-navy dark:text-white">VBA Trade Card Automation System</h3>
+              <p class="text-xs text-indigo-accent dark:text-emerald-metric font-mono mt-1 mb-3">DRW · Eurodollar Options</p>
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">End-to-end Excel/VBA workflow automating high-volume trade card production with measurable ops savings and leadership rollout.</p>
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span class="metric-badge text-xs font-mono text-emerald-800 dark:text-emerald-glow">$15k Saved</span>
+                <span class="metric-badge text-xs font-mono text-emerald-800 dark:text-emerald-glow">20+ Hours Saved</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card group rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden bg-slate-50 dark:bg-navy-light transition-colors duration-300 hover:border-indigo-accent/40 dark:hover:border-emerald-metric/40 hover:-translate-y-1 hover:shadow-xl hover:shadow-indigo-accent/10 dark:hover:shadow-emerald-metric/10">
+            <div class="h-2 bg-gradient-to-r from-indigo-accent to-emerald-metric"></div>
+            <div class="p-6">
+              <div class="w-10 h-10 rounded-lg bg-indigo-brand/10 dark:bg-emerald-metric/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                <i data-lucide="database" class="w-5 h-5 text-indigo-accent dark:text-emerald-metric" aria-hidden="true"></i>
+              </div>
+              <h3 class="font-display font-semibold text-navy dark:text-white">Global Compensation Analytics Framework</h3>
+              <p class="text-xs text-indigo-accent dark:text-emerald-metric font-mono mt-1 mb-3">Balyasny Asset Management</p>
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Enterprise-scale compensation dataset and Excel analytics surfacing YoY pay anomalies across strategies and geographies.</p>
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span class="metric-badge text-xs font-mono text-emerald-800 dark:text-emerald-glow">1,000+ Profiles Analyzed</span>
+                <span class="metric-badge text-xs font-mono text-emerald-800 dark:text-emerald-glow">Excel Analytics</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card group rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden bg-slate-50 dark:bg-navy-light transition-colors duration-300 hover:border-indigo-accent/40 dark:hover:border-emerald-metric/40 hover:-translate-y-1 hover:shadow-xl hover:shadow-indigo-accent/10 dark:hover:shadow-emerald-metric/10">
+            <div class="h-2 bg-gradient-to-r from-emerald-metric to-indigo-brand"></div>
+            <div class="p-6">
+              <div class="w-10 h-10 rounded-lg bg-indigo-brand/10 dark:bg-emerald-metric/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                <i data-lucide="pie-chart" class="w-5 h-5 text-indigo-accent dark:text-emerald-metric" aria-hidden="true"></i>
+              </div>
+              <h3 class="font-display font-semibold text-navy dark:text-white">Equity Valuation &amp; Stock Pitch</h3>
+              <p class="text-xs text-indigo-accent dark:text-emerald-metric font-mono mt-1 mb-3">IPO · Analyst Competition</p>
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Full investment thesis with DCF and comps-based valuation presented to 70+ peers at chapter stock pitch finals.</p>
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span class="metric-badge text-xs font-mono text-emerald-800 dark:text-emerald-glow">70+ Audience</span>
+                <span class="metric-badge text-xs font-mono text-emerald-800 dark:text-emerald-glow">DCF Valuation</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills & Interests -->
+    <section id="skills" class="py-20 lg:py-28 grid-bg transition-colors duration-300">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal mb-12">
+          <p class="text-xs font-mono uppercase tracking-widest text-indigo-accent dark:text-emerald-metric mb-2">Capabilities</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-navy dark:text-white">Skills &amp; Interests</h2>
+        </div>
+
+        <div class="reveal grid lg:grid-cols-2 gap-10">
+          <div>
+            <h3 class="font-display font-semibold text-navy dark:text-white mb-4 flex items-center gap-2">
+              <i data-lucide="code-2" class="w-5 h-5 text-indigo-accent dark:text-emerald-metric" aria-hidden="true"></i>
+              Technical Skills
+            </h3>
+            <div id="skill-tags" class="flex flex-wrap gap-2">
+              <button type="button" class="skill-tag px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-navy-light text-sm font-medium text-slate-700 dark:text-slate-200 transition-all duration-200" data-skill="python">Python · Pandas, NumPy</button>
+              <button type="button" class="skill-tag px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-navy-light text-sm font-medium text-slate-700 dark:text-slate-200 transition-all duration-200" data-skill="excel">Excel / VBA · Automation</button>
+              <button type="button" class="skill-tag px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-navy-light text-sm font-medium text-slate-700 dark:text-slate-200 transition-all duration-200" data-skill="sql">SQL · JOINs, Aggregations</button>
+              <button type="button" class="skill-tag px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-navy-light text-sm font-medium text-slate-700 dark:text-slate-200 transition-all duration-200" data-skill="analysis">Data Analysis</button>
+              <button type="button" class="skill-tag px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-navy-light text-sm font-medium text-slate-700 dark:text-slate-200 transition-all duration-200" data-skill="finance">Financial Modeling</button>
+              <button type="button" class="skill-tag px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-navy-light text-sm font-medium text-slate-700 dark:text-slate-200 transition-all duration-200" data-skill="ops">Trade Operations</button>
+            </div>
+            <p id="skill-detail" class="mt-4 text-sm text-slate-500 dark:text-slate-400 font-mono min-h-[1.5rem] transition-opacity duration-300">Click a skill to explore proficiency areas.</p>
+          </div>
+
+          <div>
+            <h3 class="font-display font-semibold text-navy dark:text-white mb-4 flex items-center gap-2">
+              <i data-lucide="heart" class="w-5 h-5 text-indigo-accent dark:text-emerald-metric" aria-hidden="true"></i>
+              Interests
+            </h3>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <div class="interest-card flex flex-col items-center justify-center p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-navy-light text-center hover:border-emerald-metric/40 transition-colors">
+                <i data-lucide="plane" class="w-6 h-6 text-indigo-accent dark:text-emerald-metric mb-2" aria-hidden="true"></i>
+                <span class="text-xs font-medium text-slate-700 dark:text-slate-300">Travelling</span>
+              </div>
+              <div class="interest-card flex flex-col items-center justify-center p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-navy-light text-center hover:border-emerald-metric/40 transition-colors">
+                <i data-lucide="utensils" class="w-6 h-6 text-indigo-accent dark:text-emerald-metric mb-2" aria-hidden="true"></i>
+                <span class="text-xs font-medium text-slate-700 dark:text-slate-300">Latino Cuisine</span>
+              </div>
+              <div class="interest-card flex flex-col items-center justify-center p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-navy-light text-center hover:border-emerald-metric/40 transition-colors">
+                <i data-lucide="activity" class="w-6 h-6 text-indigo-accent dark:text-emerald-metric mb-2" aria-hidden="true"></i>
+                <span class="text-xs font-medium text-slate-700 dark:text-slate-300">Pickleball</span>
+              </div>
+              <div class="interest-card flex flex-col items-center justify-center p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-navy-light text-center hover:border-emerald-metric/40 transition-colors">
+                <i data-lucide="watch" class="w-6 h-6 text-indigo-accent dark:text-emerald-metric mb-2" aria-hidden="true"></i>
+                <span class="text-xs font-medium text-slate-700 dark:text-slate-300">Watch Collecting</span>
+              </div>
+              <div class="interest-card flex flex-col items-center justify-center p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-navy-light text-center hover:border-emerald-metric/40 transition-colors">
+                <i data-lucide="chef-hat" class="w-6 h-6 text-indigo-accent dark:text-emerald-metric mb-2" aria-hidden="true"></i>
+                <span class="text-xs font-medium text-slate-700 dark:text-slate-300">Cooking</span>
+              </div>
+              <div class="interest-card flex flex-col items-center justify-center p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-navy-light text-center hover:border-emerald-metric/40 transition-colors">
+                <i data-lucide="dog" class="w-6 h-6 text-indigo-accent dark:text-emerald-metric mb-2" aria-hidden="true"></i>
+                <span class="text-xs font-medium text-slate-700 dark:text-slate-300">Dog Training</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-20 lg:py-28 bg-white dark:bg-navy border-t border-slate-200 dark:border-slate-800 transition-colors duration-300">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal max-w-2xl mx-auto text-center mb-12">
+          <p class="text-xs font-mono uppercase tracking-widest text-indigo-accent dark:text-emerald-metric mb-2">Get in Touch</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-navy dark:text-white">Contact</h2>
+          <p class="mt-3 text-slate-600 dark:text-slate-400">Open to internships, coffee chats, and collaborative projects in finance and analytics.</p>
+        </div>
+
+        <div class="reveal max-w-lg mx-auto">
+          <form id="contact-form" class="space-y-5" action="mailto:njaco@illinois.edu" method="post" enctype="text/plain">
+            <div>
+              <label for="name" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Name</label>
+              <input type="text" id="name" name="name" required class="w-full px-4 py-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-light text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-accent/50 dark:focus:ring-emerald-metric/50 transition-shadow" placeholder="Your name" />
+            </div>
+            <div>
+              <label for="email" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Email</label>
+              <input type="email" id="email" name="email" required class="w-full px-4 py-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-light text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-accent/50 dark:focus:ring-emerald-metric/50 transition-shadow" placeholder="you@example.com" />
+            </div>
+            <div>
+              <label for="message" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Message</label>
+              <textarea id="message" name="message" rows="4" required class="w-full px-4 py-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-light text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-accent/50 dark:focus:ring-emerald-metric/50 transition-shadow resize-none" placeholder="How can I help?"></textarea>
+            </div>
+            <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-gradient-to-r from-indigo-brand to-indigo-accent text-white font-medium text-sm shadow-lg hover:shadow-indigo-accent/30 transition-all hover:-translate-y-0.5">
+              <i data-lucide="send" class="w-4 h-4" aria-hidden="true"></i>
+              Send Message
+            </button>
+          </form>
+          <p class="mt-6 text-center">
+            <a href="mailto:njaco@illinois.edu" class="inline-flex items-center gap-2 text-sm font-medium text-indigo-accent dark:text-emerald-metric hover:underline">
+              <i data-lucide="mail" class="w-4 h-4" aria-hidden="true"></i>
+              njaco@illinois.edu
+            </a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-8 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-navy-deep transition-colors duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+      <p>&copy; <span id="year"></span> Nicolas Jacome. All rights reserved.</p>
+      <p class="font-mono text-xs">Chicago, IL · UIUC Gies College of Business</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
